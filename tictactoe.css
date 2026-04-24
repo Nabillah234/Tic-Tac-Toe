@@ -1,0 +1,117 @@
+body {
+    background: url("./Latar.jpg") no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Font lebih modern */
+    color: white;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+}
+
+hr {
+    width: 450px; /* Samakan dengan lebar board agar simetris */
+    height: 2px;
+    background-color: rgba(255, 255, 255, 0.3); /* Putih transparan lembut */
+    border: 0;
+    margin: 20px auto;
+}
+
+#game-board {
+    width: 450px;
+    height: 450px;
+    margin: 0 auto;
+
+    /* Efek Kaca (Glassmorphism) */
+    background-color: rgba(135, 206, 235, 0.2); /* Skyblue tapi sangat transparan */
+    backdrop-filter: blur(10px); /* Membuat latar di belakang papan jadi blur */
+    -webkit-backdrop-filter: blur(10px); /* Untuk support browser Safari */
+    
+    color: white;
+    border: 8px solid rgba(173, 216, 230, 0.5); /* Lightblue transparan */
+    border-radius: 20px; /* Lebih bulat agar lebih modern */
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3); /* Bayangan agar papan 'timbul' */
+
+    display: grid;
+    grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+    overflow: hidden; /* Agar sudut cell tidak keluar dari border-radius board */
+}
+
+.game-cell {
+    border: 2px solid rgba(173, 216, 230, 0.3); /* Garis pembagi lebih tipis & halus */
+    font-size: 100px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.3s; /* Efek halus saat di klik/hover */
+}
+/* --- Tampilan Layar Awal --- */
+#start-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(15px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    transition: opacity 0.5s ease;
+}
+
+#play-button {
+    padding: 20px 60px;
+    font-size: 30px;
+    font-weight: bold;
+    color: white;
+    background: #3498db;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(52, 152, 219, 0.6);
+    transition: transform 0.3s, background 0.3s;
+}
+
+#play-button:hover {
+    transform: scale(1.1);
+    background: #2980b9;
+}
+
+/* Sembunyikan layar awal */
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.game-cell:hover {
+    background-color: rgba(255, 255, 255, 0.1); /* Feedback saat kursor di atas kotak */
+}
+
+.winning-game-cell {
+    background-color: rgba(255, 255, 255, 0.8); /* Putih dominan saat menang */
+    color: #3498db;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+#reset-button {
+    height: 50px;
+    width: 180px;
+    border: none;
+    border-radius: 25px; /* Bentuk pill/kapsul agar kontras dengan kotak board */
+    background-color: #ffffff;
+    color: #2980b9;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 30px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s, background 0.2s;
+}
+
+#reset-button:hover {
+    transform: scale(1.05); /* Sedikit membesar saat hover */
+    background-color: skyblue;
+    color: white;
+}
